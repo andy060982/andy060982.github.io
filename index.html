@@ -440,6 +440,9 @@
       <p>Clean, intuitive mobile apps designed to make everyday tasks easier. No bloat, no tracking, just tools that work.</p>
     </section>
 
+    <!-- Holiday sale (filled and shown by sale.js only while the sale runs) -->
+    <section id="holiday-sale" class="apps-section" hidden></section>
+
     <!-- Apps -->
     <section class="apps-section" id="apps">
       <h2 class="section-title">Apps</h2>
@@ -862,5 +865,6 @@
       document.getElementById('y').textContent = new Date().getFullYear();
     })();
   </script>
+  <script src="sale.js" defer></script>
 </body>
 </html>
