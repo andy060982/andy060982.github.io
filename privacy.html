@@ -261,7 +261,7 @@
 
   <main>
     <h1>Privacy Policy</h1>
-    <p class="updated"><strong>Last Updated:</strong> May 2026</p>
+    <p class="updated"><strong>Last Updated:</strong> November 2026</p>
 
     <div class="card">
       <p>Andy Arevalo ("we," "us," or "our") is committed to protecting your privacy. This policy covers all our iOS, iPadOS, watchOS, and macOS apps: Student Guardian (SchoolSync), OnTime Speaker Pro, OnStage Timer Pro, Not Another Twin Calculator, Not Another Stage Timer, Not Another Countdown, Not Another Fasting Timer, Not Another Coloring Book, Duse – Habit Tracker, ThermoTimer, RoadWatch CA, CareLedger, PawLedger, PetSitterPro, Healko, Kickoff (Weight Loss &amp; Fitness), NetForge: Engineer's Toolkit, and future releases.</p>
@@ -345,16 +345,29 @@
       <h3>3.1 RoadWatch CA — Location data</h3>
       <p>RoadWatch CA requests location permission to show traffic cameras near you, calculate distances, and sort by proximity. Location data stays on your device. Camera images are fetched directly from the public Caltrans API. We do not track location history, do not send location to our servers, and do not have any servers in the loop for RoadWatch CA at all.</p>
 
-      <h3>3.2 CareLedger — Health data and AI scanning</h3>
-      <p>CareLedger handles sensitive health-related information for personal and family medication management:</p>
+      <h3>3.2 CareLedger — Health data, AI features and backups</h3>
+      <p>CareLedger handles sensitive health information for personal and family medication management. It is built to keep that information on your device.</p>
       <ul>
-        <li><strong>On-device storage</strong> — Patient profiles, medications, dose events, symptoms, and caregiver notes are stored exclusively on your device.</li>
-        <li><strong>Apple HealthKit</strong> — CareLedger may read and write specific HealthKit categories (e.g. medication, mood) only with your explicit permission via iOS prompts. You can revoke this at any time in iOS Settings → Privacy → Health.</li>
-        <li><strong>AI features (optional, user-initiated)</strong> — When you tap "Scan prescription" or request "Medication info", the specific text or image being processed is sent over TLS to our Cloudflare Worker proxy (see Section 5) which forwards the request to an upstream AI provider. The AI provider processes the request in real time and does not retain content. We do not store the request or response on our servers.</li>
-        <li><strong>Export control</strong> — You choose when and how to export (e.g. Visit Prep PDF summaries).</li>
+        <li><strong>Stored on your device</strong> — Patient profiles, medications, doses, symptoms, appointments, tasks, caregiver notes and photos are stored only on your iPhone or iPad, protected by iOS encryption. CareLedger has no account and no sign-in, and we have no copy of your records.</li>
+        <li><strong>No Apple Health</strong> — CareLedger does not read from or write to Apple Health (HealthKit).</li>
+        <li><strong>AI features are optional and ask first</strong> — Each AI feature shows a permission screen before it sends anything, naming who receives the data and exactly what is sent. You can turn each one off, or turn AI off entirely, in Settings → AI Features.
+          <ul>
+            <li><em>Medication info</em> sends only the medication name.</li>
+            <li><em>Interaction check</em> sends the name of the medication you are adding and the names of that patient's other active medications. It does not send patient names.</li>
+            <li><em>Label scanning (Premium)</em> sends the photos you take of a prescription label. Labels often show the patient's name and address, the prescription number, the prescriber and the pharmacy. If you don't allow upload, labels are read on your device and nothing is sent.</li>
+            <li><em>Patient insights (Premium)</em> sends a summary only: how many medications, the weekly adherence percentage, how many refills are due and how many doses were missed today. It sends no names. Insights have their own permission screen. If you don't allow them, insights are made on your device.</li>
+          </ul>
+        </li>
+        <li><strong>Who processes AI requests</strong> — In the default <em>CareLedger Cloud</em> mode, requests go over an encrypted connection to our server (a Cloudflare Worker), which forwards them to <strong>OpenAI</strong>. Our server does not store the request or the answer. OpenAI processes the request to produce the answer. Under its API terms it may keep the request and answer for up to 30 days to detect abuse, then deletes them, and it does not use them to train its models. In <em>Your API Key</em> mode (Premium), requests go directly from your device to <strong>Anthropic</strong> using your own Anthropic account, and Anthropic's terms for that account apply. Our server is not involved.</li>
+        <li><strong>Proof of purchase (subscribers, CareLedger Cloud mode)</strong> — If you subscribe, each AI request also carries Apple's signed proof of purchase. It contains the product, the transaction and original-transaction IDs, purchase, expiry and signing dates, the price and currency, the App Store country, and a device-verification value generated by Apple. It contains no name, email address or Apple ID. Our server checks Apple's signature and uses only the original transaction ID as a usage-counter key. It is not sent in Your API Key mode.</li>
+        <li><strong>What our server keeps</strong> — Only usage counters for rate limiting, keyed by a random install identifier (or, if none was sent, the IP address) or, for subscribers, Apple's original transaction ID. Counters expire after the 30-day counting window and contain no health information. To slow abuse, the server also briefly rate-limits by IP address for non-subscribers (per minute, not stored by us).</li>
+        <li><strong>Backups and exports</strong> — Backups and exports (JSON, CSV, ZIP, Visit Summary PDF) are files that you create and send where you choose, such as Files, email or AirDrop. Backups can be protected with a passphrase (AES-256 encryption). Without one, anyone who gets the file can read it. Once you share a file, it is outside our control.</li>
+        <li><strong>Notifications and widgets</strong> — Reminders and the Home Screen widget are generated on your device. With <em>Discreet Notifications</em> on (the default for new installs), notifications don't show medication or patient names on the Lock Screen.</li>
+        <li><strong>App Lock</strong> — You can require Face ID, Touch ID or your passcode to open CareLedger. Face ID is handled by iOS, and CareLedger never sees your biometric data.</li>
+        <li><strong>Deleting your data</strong> — Settings → Backup &amp; Restore → Delete All Data removes everything CareLedger stores on the device, including pending reminders, widget data, temporary export files and a saved API key. Deleting the app also removes it. Copies you exported or backed up yourself have to be deleted where you saved them.</li>
       </ul>
       <div class="highlight">
-        <strong>Important:</strong> CareLedger is a personal health-tracking utility for individual and family use. It is NOT HIPAA-compliant, does not provide medical advice, and should not be used by healthcare providers or covered entities. Always consult a qualified healthcare provider for medical decisions.
+        <strong>Important:</strong> CareLedger is a personal health-tracking utility for individual and family use. It is NOT HIPAA-compliant, does not provide medical advice, and should not be used by healthcare providers or covered entities. AI answers can be wrong or incomplete; always check with a pharmacist or doctor before making medication decisions.
       </div>
 
       <h3>3.3 PawLedger — Pet health data and AI med-info</h3>
@@ -406,10 +419,10 @@
       <p>For the apps that have AI features (CareLedger prescription scanning + medication info, PawLedger pet-med info, Student Guardian email summaries), we operate a Cloudflare Worker proxy that receives the specific request from your device and forwards it to a third-party AI provider for processing. The Worker:</p>
       <ul>
         <li>Does not log or persist your request body or the response.</li>
-        <li>Authenticates each request with a per-device token so we can rate-limit abuse, but does not associate the token with any personal identity.</li>
+        <li>Checks an app token and counts usage per random install identifier (or, for subscribers, per Apple transaction ID, from Apple's signed proof of purchase). It briefly rate-limits non-subscribers by IP address. Counters hold no request content and expire automatically.</li>
         <li>Operates on Cloudflare's standard infrastructure under Cloudflare's own privacy and security terms.</li>
       </ul>
-      <p>The upstream AI provider (a major commercial LLM vendor) processes each request ephemerally and is contractually prohibited from training on or retaining the data per its enterprise API terms. We do not allow data to be used for model training under any circumstances.</p>
+      <p>The upstream AI provider processes each request to produce the answer and does not use it to train models. For CareLedger the provider is OpenAI, which may keep requests and answers for up to 30 days for abuse monitoring before deleting them (see section 3.2). Each app's section names its provider.</p>
 
       <h3>5.1 What this means in practice</h3>
       <p>If you never tap the AI scan / AI summary buttons, no data leaves your device for these flows. The Cloudflare Worker is only invoked when you initiate an AI feature.</p>
