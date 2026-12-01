@@ -531,11 +531,14 @@
         <div class="pricing-content">
             <h2 class="section-title">Simple Pricing</h2>
             <div class="pricing-box">
-                <div class="price">$5.99</div>
+                <div class="price" data-after-text="$19.99">$14.99</div>
                 <div class="period">per year</div>
                 <p class="free-trial">Includes free 3-day trial</p>
             </div>
             <p style="color: var(--text-secondary); font-size: 14px;">One subscription works across all your devices</p>
+            <div data-price-notice style="max-width: 640px; margin: 24px auto 0; padding: 14px 18px; border: 1px solid rgba(255,184,0,.55); border-radius: 12px; background: rgba(255,184,0,.08); text-align: left; font-size: 15px; line-height: 1.5;">
+                <strong>Price change on January 1.</strong> The yearly plan goes from $14.99 to $19.99 for new subscribers. Subscribe before then and you keep $14.99 for as long as your subscription stays active.
+            </div>
         </div>
     </section>
     <section class="features">
@@ -638,5 +641,6 @@
             document.getElementById('y').textContent = new Date().getFullYear();
         })();
     </script>
+    <script src="/price-change.js" defer></script>
 </body>
 </html>
