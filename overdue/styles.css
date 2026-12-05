@@ -89,39 +89,83 @@ main { max-width: 1200px; margin: 0 auto; padding: 18px 16px 60px; }
 }
 :root[data-theme="lights"] .sticker { box-shadow: none; }
 
-/* New Releases wall + aisle rows both use .wall (scroll-snap row) */
+/* ---------- The shelf bay: cases stand on a wooden shelf against a back wall ---------- */
 .wall {
-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(132px, 1fr);
-  gap: 14px; overflow-x: auto; padding: 10px 2px 16px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr);
+  align-items: end;                    /* cases rest ON the shelf plank */
+  gap: 16px; overflow-x: auto;
+  padding: 24px 16px 14px;
   scroll-snap-type: x proximity;
-  background: var(--shelf);
-  border-radius: var(--radius);
-  box-shadow: inset 0 -8px 16px rgba(0,0,0,.4);
+  border-radius: 10px 10px 5px 5px;
+  position: relative;
+  /* layered: plank seams, wood plank (bottom), dark back wall */
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.30) 0 1px, transparent 1px 46px),
+    linear-gradient(180deg, #6a4526, #38240f),
+    linear-gradient(180deg, #0c0813 0%, #17100b 100%);
+  background-size: 100% 42px, 100% 42px, 100% 100%;
+  background-position: left bottom, left bottom, left top;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  box-shadow: inset 0 -44px 24px -24px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,220,170,.08);
 }
-.wall::-webkit-scrollbar { height: 8px; }
+.wall::-webkit-scrollbar { height: 9px; }
 .wall::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 8px; }
+:root[data-theme="lights"] .wall {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 1px, transparent 1px 46px),
+    linear-gradient(180deg, #caa877, #a67f4d),
+    linear-gradient(180deg, #efe7d7, #e0d4bc);
+}
 
-/* ---------- VHS case / shelf card ---------- */
+/* ---------- VHS clamshell case ---------- */
 .card {
   scroll-snap-align: start; cursor: pointer; text-align: left;
-  background: var(--card); border: 1px solid rgba(255,255,255,.08);
-  border-left: 5px solid var(--magenta);
-  border-radius: 8px; overflow: hidden; color: inherit;
-  display: flex; flex-direction: column; min-width: 0;
-  transition: transform .15s ease, box-shadow .15s ease;
+  position: relative; display: flex; flex-direction: column; min-width: 0; color: inherit;
+  border-radius: 4px 6px 6px 4px;
+  background: linear-gradient(135deg, #15151f, #07070c);   /* black plastic */
+  padding: 5px 5px 0 10px;                                 /* left pad = spine */
+  box-shadow:
+    0 15px 11px -8px rgba(0,0,0,.78),                      /* contact shadow on shelf */
+    inset 0 0 0 1px rgba(255,255,255,.05);
+  transition: transform .16s ease, box-shadow .16s ease;
 }
-.card:nth-child(3n) { border-left-color: var(--cyan); }
-.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.5); outline: none; }
-.card .poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; background: #000; display: block; }
-.card .info { padding: 8px 9px 10px; }
-.card .t { font-size: 13px; font-weight: 700; line-height: 1.2; margin: 0 0 3px;
+.card::before {                        /* the spine (left edge of the case) */
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, rgba(255,255,255,.16), rgba(0,0,0,.55));
+}
+.card::after {                         /* plastic gloss sheen */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,.16) 0, transparent 20%, transparent 78%, rgba(255,255,255,.07) 100%);
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-9px) rotate(-.5deg); outline: none;
+  box-shadow: 0 24px 22px -10px rgba(0,0,0,.82), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.card .poster {
+  width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block;
+  border-radius: 2px; background: #000; box-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+/* cream rental-sticker label along the bottom of the case */
+.card .info {
+  margin: 7px 0 0 -5px; padding: 7px 9px 9px; position: relative;
+  background: repeating-linear-gradient(180deg, #f3eedf 0 2px, #ece4d1 2px 3px);
+  color: #17150f; border-radius: 0 0 3px 4px;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.1), inset 0 0 0 1px rgba(0,0,0,.06);
+}
+.card .t { font-size: 12.5px; font-weight: 700; line-height: 1.15; margin: 0 0 4px; color: #17150f;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.card .sub { font-size: 11px; color: var(--ink-dim); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.badge { font-size: 10px; padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,.2); }
-.badge.fmt { color: var(--cyan); border-color: rgba(34,229,255,.4); }
-.badge.in { color: #39ff88; border-color: rgba(57,255,136,.4); }
-.badge.out { color: #ff6b6b; border-color: rgba(255,107,107,.4); }
-.badge.rate { color: #ffd34d; border-color: rgba(255,211,77,.4); }
+.card .sub { font-size: 10.5px; color: #5c5544; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.badge { font-size: 9.5px; padding: 1px 5px; border-radius: 3px; border: 1px solid rgba(0,0,0,.22); background: rgba(0,0,0,.03); }
+.badge.fmt { color: #0a4e63; border-color: rgba(10,78,99,.4); }
+.badge.in  { color: #0a6b33; border-color: rgba(10,107,51,.45); }
+.badge.out { color: #a12020; border-color: rgba(161,32,32,.45); }
+.badge.rate{ color: #8a6a00; border-color: rgba(138,106,0,.45); }
+.card .info::after {                   /* little rental barcode */
+  content: ""; position: absolute; top: 7px; right: 8px; width: 34px; height: 11px;
+  background: repeating-linear-gradient(90deg, #17150f 0 1px, transparent 1px 2px, #17150f 2px 3px, transparent 3px 5px);
+  opacity: .45;
+}
 
 /* ---------- Detail sheet ---------- */
 .sheet { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; }
