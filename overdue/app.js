@@ -73,6 +73,9 @@ async function init() {
   renderAisles(ALL);
   wireSearch();
   wireSheet();
+
+  // Deep link: #open opens the first title (handy for previews/sharing later).
+  if (location.hash === "#open" && ALL.length) openSheet(ALL[0]);
 }
 
 function setTheme(mode) {
@@ -98,19 +101,30 @@ function cardOf(t) {
   const avail = inCount > 0
     ? el("span", { class: "badge in", text: `${inCount} in` })
     : el("span", { class: "badge out", text: "out" });
-  const info = el("div", { class: "info" }, [
-    el("p", { class: "t", text: t.title }),
-    el("div", { class: "sub" }, [
-      t.year ? el("span", { text: String(t.year) }) : null,
-      t.rating ? el("span", { class: "badge rate", text: `★ ${t.rating.toFixed(1)}` }) : null,
-      t.formats?.[0] ? el("span", { class: "badge fmt", text: t.formats[0] }) : null,
-      avail,
+
+  const sleeve = el("span", { class: "sleeve" }, [
+    el("span", { class: "sleeve-head" }, [
+      el("span", { class: "store", text: "OVERDUE VIDEO" }),
+      el("span", { class: "barcode", "aria-hidden": "true" }),
+    ]),
+    el("span", { class: "rental-band", text: "WEEKLY RENTAL" }),
+    el("span", { class: "art" }, [
+      el("img", { class: "poster", loading: "lazy", alt: `${t.title} poster`, src: IMG(t.poster) }),
+      el("span", { class: "plastic", "aria-hidden": "true" }),
+    ]),
+    el("span", { class: "case-label" }, [
+      el("span", { class: "t", text: t.title }),
+      el("span", { class: "sub" }, [
+        t.year ? el("span", { text: String(t.year) }) : null,
+        t.rating ? el("span", { class: "badge rate", text: `★ ${t.rating.toFixed(1)}` }) : null,
+        t.formats?.[0] ? el("span", { class: "badge fmt", text: t.formats[0] }) : null,
+        avail,
+      ]),
     ]),
   ]);
-  const card = el("button", { class: "card", type: "button", "aria-label": `${t.title}${t.year ? ", " + t.year : ""} — details` }, [
-    el("img", { class: "poster", loading: "lazy", alt: `${t.title} poster`, src: IMG(t.poster) }),
-    info,
-  ]);
+  const spine = el("span", { class: "case-spine" }, [el("span", { class: "spine-t", text: t.title })]);
+
+  const card = el("button", { class: "case", type: "button", "aria-label": `${t.title}${t.year ? ", " + t.year : ""} — open the case` }, [sleeve, spine]);
   card.addEventListener("click", () => openSheet(t));
   return card;
 }
