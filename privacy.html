@@ -408,6 +408,9 @@
 
       <h3>3.9 Apps with no network use</h3>
       <p>The following apps operate entirely on-device with no network requests except where you explicitly initiate sharing: Not Another Twin Calculator, Not Another Stage Timer, Not Another Countdown, Not Another Fasting Timer, Not Another Coloring Book, Duse, ThermoTimer, OnStage Timer Pro, OnTime Speaker Pro.</p>
+
+      <h3>3.10 Not Another Business Card — Apple Wallet pass signing</h3>
+      <p>Not Another Business Card works entirely on-device, with one exception: when you tap <strong>Add to Apple Wallet</strong>, the selected card's contact fields (its name, and any title, company, email, phone, website and bio you entered) are sent over an encrypted HTTPS connection to our Cloudflare Worker, which cryptographically signs an Apple Wallet pass and returns it. Apple requires Wallet passes to be signed server-side, so this step cannot happen on the device. The Worker builds and signs the pass in that single request and <strong>does not store, log, share, sell, or use your card data for tracking</strong>. Cloudflare may process standard connection metadata (such as IP address) as operational infrastructure under its own terms. If you never tap Add to Apple Wallet, none of your card data leaves your device.</p>
     </div>
 
     <div class="card">
@@ -426,10 +429,10 @@
       <p>The upstream AI provider processes each request to produce the answer and does not use it to train models. For CareLedger the provider is OpenAI, which may keep requests and answers for up to 30 days for abuse monitoring before deleting them (see section 3.2). Each app's section names its provider.</p>
 
       <h3>5.1 What this means in practice</h3>
-      <p>If you never tap the AI scan / AI summary buttons, no data leaves your device for these flows. The Cloudflare Worker is only invoked when you initiate an AI feature.</p>
+      <p>If you never tap the AI scan / AI summary buttons, no data leaves your device for these flows. The AI proxy Worker is only invoked when you initiate an AI feature. (Not Another Business Card uses a separate Cloudflare Worker solely to sign an Apple Wallet pass when you tap Add to Apple Wallet — see section 3.10.)</p>
 
       <h3>5.2 No third-party analytics SDKs</h3>
-      <p>Our apps do not include Google Analytics, Firebase Analytics, advertising SDKs, social plugins, or behavioral tracking tools. The Cloudflare Worker described above is operational infrastructure for specific AI features, not an analytics service.</p>
+      <p>Our apps do not include Google Analytics, Firebase Analytics, advertising SDKs, social plugins, or behavioral tracking tools. The Cloudflare Workers described above are operational infrastructure for specific AI features and for Apple Wallet pass signing, not analytics services.</p>
     </div>
 
     <div class="card">
