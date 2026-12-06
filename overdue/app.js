@@ -73,6 +73,7 @@ async function init() {
   renderAisles(ALL);
   wireSearch();
   wireSheet();
+  wireDonate();
 
   // Deep link: #open opens the first title (handy for previews/sharing later).
   if (location.hash === "#open" && ALL.length) openSheet(ALL[0]);
@@ -196,6 +197,19 @@ function wireSearch() {
       }
     }, 120);
   });
+}
+
+// ---------- Donate sheet ----------
+// The site is free; donations cover the domain + hosting only (TMDB's terms
+// keep this non-commercial, so no ads, no fees, no paid tiers).
+function wireDonate() {
+  const sheet = $("#donate-sheet");
+  const btn = $("#donate");
+  let prev = null;
+  const close = () => { sheet.hidden = true; if (prev) prev.focus(); };
+  btn.addEventListener("click", () => { prev = document.activeElement; sheet.hidden = false; $(".sheet-close", sheet).focus(); });
+  sheet.addEventListener("click", (e) => { if (e.target.hasAttribute("data-close")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) close(); });
 }
 
 // ---------- Detail sheet ----------

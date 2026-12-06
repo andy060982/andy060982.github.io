@@ -2,15 +2,15 @@
 <html lang="en" data-theme="neon">
 <head>
 <meta charset="utf-8" />
+<meta name="robots" content="noindex" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0B0B14" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Overdue Video (preview)</title>
+<title>Overdue Video</title>
 <meta name="description" content="Your library's movies, laid out like a 1990s video store. Free to browse, free to borrow." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to the shelves</a>
@@ -20,13 +20,17 @@
     <div class="sign">
       <span class="sign-neon">OVERDUE</span>
       <span class="sign-neon pink">VIDEO</span>
+      <span class="patch" title="Early version — things may be missing or wrong">BETA</span>
     </div>
     <div class="marquee-meta">
       <span id="open-sign" class="open-sign">OPEN</span>
       <p class="now-browsing">Now browsing: <strong id="library-name">…</strong></p>
       <p class="freshness" id="freshness">shelves stocked …</p>
     </div>
-    <button id="lights" class="lights" type="button" aria-pressed="false" title="Toggle Lights On (readable) mode">💡 Lights</button>
+    <div class="marquee-actions">
+      <button id="donate" class="donate" type="button">♥ Donate</button>
+      <button id="lights" class="lights" type="button" aria-pressed="false" title="Toggle Lights On (readable) mode">💡 Lights</button>
+    </div>
   </div>
   <div class="search-wrap">
     <input id="search" type="search" placeholder="Search the store — title, actor, director…" aria-label="Search titles" autocomplete="off" />
@@ -51,6 +55,26 @@
   </p>
 </footer>
 
+<!-- Donate sheet: the store is free; this covers hosting + the domain -->
+<div id="donate-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="donate-title" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-card donate-card" role="document">
+    <button class="sheet-close" data-close aria-label="Close">✕</button>
+    <div class="sheet-body">
+      <h3 id="donate-title">Keep the lights on</h3>
+      <p class="overview">
+        Overdue Video is free and has no ads. Every movie here is borrowed from your library for free.
+        A donation covers the domain and hosting; nothing else is for sale.
+      </p>
+      <p class="donate-links" id="donate-links">
+        <!-- Replace with the real link(s) once chosen -->
+        <a class="reserve small" href="#" rel="noopener" data-donate-link>♥ Donate</a>
+      </p>
+      <p class="cast">Thanks for keeping the store open.</p>
+    </div>
+  </div>
+</div>
+
 <!-- Detail sheet -->
 <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
   <div class="sheet-backdrop" data-close></div>
@@ -60,6 +84,6 @@
   </div>
 </div>
 
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>
