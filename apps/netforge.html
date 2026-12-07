@@ -49,7 +49,9 @@
           "author": { "@id": "https://andyarevalo.com/#andy" },
           "offers": [
             { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free (7 tools)" },
-            { "@type": "Offer", "price": "19.99", "priceCurrency": "USD", "name": "NetForge Pro Lifetime" }
+            { "@type": "Offer", "price": "19.99", "priceCurrency": "USD", "name": "NetForge Pro Lifetime" },
+            { "@type": "Offer", "price": "12.99", "priceCurrency": "USD", "name": "NetForge Pro Annual (7-day free trial)" },
+            { "@type": "Offer", "price": "1.99", "priceCurrency": "USD", "name": "NetForge Pro Monthly" }
           ],
           "featureList": [
             "60+ network engineering tools",
@@ -151,7 +153,8 @@
         .feature-card p { color: var(--text-secondary); font-size: 15px; }
 
         .pricing { padding: 80px 20px; max-width: 900px; margin: 0 auto; }
-        .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        @media (max-width: 1000px) { .price-grid { grid-template-columns: 1fr 1fr; } }
         .price-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
         [data-theme="light"] .price-card { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
         .price-card.highlight { border: 2px solid var(--accent); position: relative; }
@@ -413,7 +416,7 @@
             <div class="feature-card">
                 <div class="feature-icon">⚡</div>
                 <h3>Zero setup</h3>
-                <p>No account. No subscription noise on launch. Open the app, run a tool, get the answer.</p>
+                <p>No account. No nag screens on launch. Open the app, run a tool, get the answer.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🔍</div>
@@ -463,15 +466,27 @@
                 <div class="period">forever</div>
                 <p>7 essential tools: DNS, Ping, Traceroute, Public IP, Subnet Calc, TLS Cert, WHOIS. Unlimited runs.</p>
             </div>
+            <div class="price-card">
+                <h3>Pro Monthly</h3>
+                <div class="price">$1.99</div>
+                <div class="period">per month, cancel anytime</div>
+                <p>Everything in Pro while you need it. Good for a one-off project or a week on site.</p>
+            </div>
+            <div class="price-card">
+                <h3>Pro Annual</h3>
+                <div class="price">$12.99</div>
+                <div class="period">per year, 7-day free trial</div>
+                <p>Everything in Pro for a year. Try every tool free for a week before the first charge.</p>
+            </div>
             <div class="price-card highlight">
                 <h3>Pro Lifetime</h3>
                 <div class="price" data-after-text="$29.99">$19.99</div>
                 <div class="period">one-time, own forever</div>
-                <p>All 60+ tools, history, saved sites, recipes, cert watch, widgets, PDF export. iOS + Mac.</p>
+                <p>All 60+ tools, history, saved sites, recipes, cert watch, widgets, PDF export. iOS + Mac. No renewals, ever.</p>
             </div>
         </div>
             <div data-price-notice style="max-width: 640px; margin: 24px auto 0; padding: 14px 18px; border: 1px solid rgba(255,184,0,.55); border-radius: 12px; background: rgba(255,184,0,.08); text-align: left; font-size: 15px; line-height: 1.5;">
-                <strong>Price change on January 1.</strong> Pro Lifetime goes from $19.99 to $29.99. Buy before then and it's yours at today's price, forever, including every future tool. It's also on holiday sale until December 31.
+                <strong>Price change on January 1.</strong> Pro Lifetime goes from $19.99 to $29.99. Buy before then and it's yours at today's price, forever, including every future tool. It's also on holiday sale until December 31. Monthly and Annual prices are not changing.
             </div>
     </section>
 
@@ -511,11 +526,11 @@
 
                 <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)"><h4>What's free vs Pro?</h4><span class="faq-toggle">+</span></button><div class="faq-answer"><p><strong>Free:</strong> 7 tools (DNS Lookup, Ping, Traceroute, Public IP, Subnet Calculator, TLS Cert Inspector, WHOIS) with unlimited runs. <strong>Pro:</strong> all 50+ additional tools, run history, saved sites, recipe workflows, cert expiry watch list with notifications, home-screen widgets, PDF export.</p></div></div>
 
-                <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)"><h4>Why one-time purchase, no subscription?</h4><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Tools you reach for ad-hoc deserve to be paid for once. A monthly subscription for an app you might use every day OR not for a month makes no sense. $19.99 lifetime, no upsells, no recurring billing. The price will likely go up over time but anyone with the lifetime keeps it.</p></div></div>
+                <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)"><h4>Lifetime or subscription?</h4><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Your call. Pro Lifetime is one payment and you own every tool, including everything added later, with no renewals. Pro Annual and Pro Monthly unlock the same tools for as long as the subscription is active, and Annual starts with a 7-day free trial. If you reach for NetForge most weeks, Lifetime pays for itself in under two years. If you need it for one engagement, Monthly is there. Lifetime owners are never asked to subscribe.</p></div></div>
 
-                <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)"><h4>Is the Pro purchase tied to my Apple ID?</h4><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Yes. Once purchased, Pro is unlocked on every device tied to your Apple ID — iPhone, iPad, Mac. Use Restore Purchase if you change devices.</p></div></div>
+                <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)"><h4>Is Pro tied to my Apple ID?</h4><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Yes. Lifetime or subscription, Pro is unlocked on every device tied to your Apple ID — iPhone, iPad, Mac. Use Restore Purchase if you change devices.</p></div></div>
 
-                <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)"><h4>Can I try Pro before buying?</h4><span class="faq-toggle">+</span></button><div class="faq-answer"><p>The free 7 tools are the most-used in the app and are unlimited. Tap any locked tool to see exactly what Pro adds — the paywall shows the full feature list. There's no trial period, but the lifetime price is low enough to be a low-stakes commit.</p></div></div>
+                <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)"><h4>Can I try Pro before buying?</h4><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Yes. Pro Annual includes a 7-day free trial that unlocks every tool; cancel before it ends and you pay nothing. The free 7 tools are also unlimited, and tapping any locked tool shows exactly what Pro adds.</p></div></div>
             </div>
 
             <div class="faq-category">
